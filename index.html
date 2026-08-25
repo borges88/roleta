@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roleta da Despedida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Balsamiq+Sans:wght@700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Hora da Diversão!</h1>
+            <p>Gire a roleta e descubra seu destino</p>
+        </header>
+
+        <main>
+            <div class="roulette-container">
+                <div class="pointer"></div>
+                <div class="wheel-border">
+                    <div class="wheel" id="wheel">
+                        <!-- Text elements are positioned over the conic-gradient -->
+                        <div class="text-container" style="--i: 0;"><span>SELFIE COM AS<br>CONVIDADAS</span></div>
+                        <div class="text-container" style="--i: 1;"><span>BEBA<br>UM SHOT</span></div>
+                        <div class="text-container" style="--i: 2;"><span>FAZ O<br>QUADRADINHO<br>DE 8</span></div>
+                        <div class="text-container" style="--i: 3;"><span>CANTA<br>UMA MÚSICA</span></div>
+                        <div class="text-container" style="--i: 4;"><span>VERDADE OU<br>CONSEQUÊNCIA</span></div>
+                        <div class="text-container" style="--i: 5;"><span>SPOILER<br>SOBRE O<br>CASAMENTO</span></div>
+                        <div class="text-container" style="--i: 6;"><span>DUAS VERDADES<br>E UMA<br>MENTIRA</span></div>
+                        <div class="text-container" style="--i: 7;"><span>5<br>AGACHAMENTOS</span></div>
+                        
+                        <!-- Center Logo -->
+                        <div class="center-logo">
+                            <div class="center-text">Roleta<br><span>da</span><br>Despedida</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="spin-btn" class="spin-btn">GIRAR A ROLETA</button>
+            
+            <div id="result-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Você tirou:</h2>
+                    <p id="result-text"></p>
+                    <button id="close-modal-btn">Continuar</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Canvas Confetti for celebratory effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
