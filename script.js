@@ -13,7 +13,8 @@ const options = [
     "Verdade ou consequência",
     "Spoiler sobre o casamento",
     "Duas verdades e uma mentira",
-    "5 Agachamentos"
+    "5 Agachamentos",
+    "Mandar um áudio comprometedor pro noivo"
 ];
 
 let currentRotation = 0;
@@ -27,29 +28,35 @@ spinBtn.addEventListener('click', () => {
     
     // Calculate random spin
     const spinSpins = Math.floor(Math.random() * 5) + 5; // 5 to 9 full spins
-    const spinDegrees = Math.floor(Math.random() * 360);
+    
+    // Choose a random winning option beforehand
+    const winningIndex = Math.floor(Math.random() * options.length);
+    
+    // We want the center of the winning slice to end up exactly at the 90-degree pointer.
+    // Each slice is 40 degrees, so the center is winningIndex * 40 + 20.
+    const targetAngle = winningIndex * 40 + 20;
+    
+    // Calculate how many degrees we need to add to reach that target
+    const targetRotationMod = (targetAngle - 90 + 360) % 360;
+    const currentMod = currentRotation % 360;
+    
+    let spinDegrees = targetRotationMod - currentMod;
+    if (spinDegrees <= 0) {
+        spinDegrees += 360;
+    }
     
     // The total rotation added this time
     const rotationToAdd = (spinSpins * 360) + spinDegrees;
     currentRotation += rotationToAdd;
     
     // Apply rotation
-    wheel.style.transform = `rotate(-${currentRotation}deg)`; // Spin counter-clockwise so options pass under pointer naturally
+    wheel.style.transform = `rotate(-${currentRotation}deg)`; // Spin counter-clockwise
     
-    // Calculate which option wins
-    // Because we rotate the wheel *counter-clockwise* by X degrees,
-    // the pointer (at 0 degrees, top) effectively moves *clockwise* around the wheel.
-    // The top of the wheel (slice 0) starts at 0 to 45 deg.
-    // Since pointer is at top (-90deg in standard math, but in our CSS slice 0 is at 0-45 relative to center right).
-    // Wait, in CSS conic-gradient, 0deg starts at the TOP (12 o'clock) and goes clockwise.
-    // Slice 0 (Selfie) is 0-45deg. 
-    // If we rotate wheel by -X deg, slice 0 moves left. The pointer is fixed at top (0deg).
-    // To find what's at 0deg now:
-    // Normalize current rotation to 0-359
-    const normalizedRotation = currentRotation % 360;
+    // The pointer is now on the right side (90 degrees relative to top).
+    const normalizedRotation = (currentRotation + 90) % 360;
     
-    // Determine the index. Each slice is 45 degrees.
-    const sliceIndex = Math.floor(normalizedRotation / 45);
+    // Determine the index. Each slice is 40 degrees.
+    const sliceIndex = Math.floor(normalizedRotation / 40);
     const winningOption = options[sliceIndex];
     
     // Wait for the animation to finish (5 seconds as defined in CSS)
